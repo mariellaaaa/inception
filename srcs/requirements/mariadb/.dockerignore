@@ -1,0 +1,6 @@
+# srcs/requirements/mariadb/.dockerignore
+.git
+.gitignore
+README.md
+Dockerfile
+.dockerignore

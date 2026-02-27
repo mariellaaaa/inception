@@ -1,0 +1,6 @@
+# srcs/requirements/wordpress/.dockerignore
+.git
+.gitignore
+README.md
+Dockerfile
+.dockerignore

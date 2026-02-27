@@ -1,0 +1,80 @@
+# srcs/docker-compose.yml
+
+services:
+  nginx:
+    build: 
+      context: requirements/nginx
+      dockerfile: Dockerfile
+    image: nginx
+    container_name: nginx
+    depends_on:
+      - wordpress
+    ports:
+      - "443:443"
+    volumes:
+      - wp-volume:/var/www/wordpress
+    restart: unless-stopped
+    networks:
+      - inception
+    healthcheck:
+      test: ["CMD", "curl", "-k", "-f", "https://localhost:443"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  wordpress:
+    build: 
+      context: requirements/wordpress
+      dockerfile: Dockerfile
+    image: wordpress
+    container_name: wordpress
+    depends_on:
+      - mariadb
+    restart: unless-stopped
+    networks:
+      - inception
+    volumes:
+      - wp-volume:/var/www/wordpress
+    env_file: .env
+    healthcheck:
+      test: ["CMD-SHELL", "pidof php-fpm8.2"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  mariadb:
+    build: 
+      context: requirements/mariadb
+      dockerfile: Dockerfile
+    image: mariadb
+    container_name: mariadb
+    restart: unless-stopped
+    networks:
+      - inception
+    volumes:
+      - db-volume:/var/lib/mysql
+    env_file: .env
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$MYSQL_ROOT_PASSWORD"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  wp-volume:
+    driver: local
+    driver_opts:
+      o: bind
+      type: none
+      device: /home/nkhort/data/wordpress
+  
+  db-volume:
+    driver: local
+    driver_opts:
+      o: bind
+      type: none
+      device: /home/nkhort/data/mariadb
+
+networks:
+  inception:
+    driver: bridge

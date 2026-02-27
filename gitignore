@@ -1,0 +1,33 @@
+# === ENV & Secrets ===
+**/.env
+
+# === SSL certificates (if generated locally) ===
+srcs/requirements/nginx/certs/server.crt
+srcs/requirements/nginx/certs/server.key
+
+# === Docker volumes (runtime data) ===
+data/
+*/data/
+
+# === Logs ===
+*.log
+
+# === System files ===
+.DS_Store
+Thumbs.db
+
+# === Backup/Swap files ===
+*~
+*.bak
+*.swp
+*.swo
+
+# === IDE/editor settings ===
+.vscode/
+.idea/
+*.sublime-*
+
+# === Temp folders ===
+tmp/
+temp/
+

@@ -1,0 +1,35 @@
+# srcs/requirements/mariadb/conf/50-server.cnf
+[server]
+
+[mysqld]
+user = mysql
+pid-file = /run/mysqld/mysqld.pid
+basedir = /usr
+datadir = /var/lib/mysql
+tmpdir = /tmp
+lc-messages-dir = /usr/share/mysql
+lc-messages = en_US
+
+# Network settings
+bind-address = 0.0.0.0
+port = 3306
+
+# Enable logging
+general_log_file = /var/log/mysql/mysql.log
+general_log = 1
+log_error = /var/log/mysql/error.log
+
+# Character set
+character-set-server = utf8mb4
+collation-server = utf8mb4_general_ci
+
+# InnoDB settings
+default-storage-engine = innodb
+innodb_buffer_pool_size = 256M
+innodb_log_file_size = 100M
+innodb_file_per_table = 1
+innodb_flush_method = O_DIRECT
+
+[mysql]
+default-character-set = utf8mb4
+
